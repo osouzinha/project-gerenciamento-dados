@@ -1,0 +1,61 @@
+--- Iniciando Execução do Trabalho Prático ---
+[6.a] Conexão com o PostgreSQL estabelecida com sucesso!
+
+Banco limpo (vazio) para o início dos testes.
+--- Realizando Inserções (Carga Inicial) ---
+ > Empresa inserida: Fazenda Boa Esperança
+ > Empresa inserida: AgroTech Sul
+ > Operador inserido: João Silva
+ > Operador inserido: Maria Santos
+ > Operador inserido: Carlos Souza
+ > Pulverizador inserido: John Deere 4730
+ > Pulverizador inserido: Jacto Uniport 3030
+ > Registro Telemetria criado. Volume: 250.5L
+ > Registro Telemetria criado. Volume: 600.0L
+ > Registro Telemetria criado. Volume: 450.0L
+ > Registro Telemetria criado. Volume: 300.0L
+
+--- Realizando Atualizações (Updates) ---
+ >> Empresa ID 1 atualizada para: Fazenda Boa Esperança - LTDA
+ >> Operador ID 10 atualizado para: João da Silva Sauro
+ >> Pulverizador ID 100 atualizado com nova capacidade: 3500.0L
+ >> Registro Telemetria ID 1003 corrigido para: 490.0L
+
+--- Executando e Exibindo as Views (Item 4) ---
+
+[View 1] vw_frota_empresa:
+ - Empresa: AgroTech Sul | Modelo: Jacto Uniport 3030 | Cap: 3000.00L
+ - Empresa: Fazenda Boa Esperança - LTDA | Modelo: John Deere 4730 | Cap: 3500.00L
+
+[View 2] vw_relatorio_telemetria:
+ - Data/Hora: 2026-05-27 10:19:47.125578 | Máquina: John Deere 4730 | Op: João da Silva Sauro | Vol: 250.50L
+ - Data/Hora: 2026-05-27 10:19:47.283457 | Máquina: John Deere 4730 | Op: Maria Santos | Vol: 600.00L
+ - Data/Hora: 2026-05-27 10:19:47.590559 | Máquina: John Deere 4730 | Op: João da Silva Sauro | Vol: 300.00L
+ - Data/Hora: 2026-05-27 10:19:47.437112 | Máquina: Jacto Uniport 3030 | Op: Carlos Souza | Vol: 490.00L
+
+[View 3] vw_operadores_ativos:
+ - Operador: Maria Santos | CNH: CNH67890 | Empresa: Fazenda Boa Esperança - LTDA
+ - Operador: Carlos Souza | CNH: CNH54321 | Empresa: AgroTech Sul
+ - Operador: João da Silva Sauro | CNH: CNH12345 | Empresa: Fazenda Boa Esperança - LTDA
+
+[View 4] vw_alerta_aplicacao_alta:
+ - !!! ALERTA !!! ID Registro: 1002 | Vol: 600.00L
+
+--- Executando Consultas Complexas (Item 5) ---
+
+[Consulta Complexa 1] Volume Total Aplicado por Empresa:
+ - Fazenda Boa Esperança - LTDA -> Total Aplicado: 1150.50 Litros
+ - AgroTech Sul -> Total Aplicado: 490.00 Litros
+
+[Consulta Complexa 2] Média de Volume Aplicado por Operador:
+ - Operador: Carlos Souza | Qtd Registros: 1 | Média por aplicação: 490.00 Litros
+ - Operador: Maria Santos | Qtd Registros: 1 | Média por aplicação: 600.00 Litros
+ - Operador: João da Silva Sauro | Qtd Registros: 2 | Média por aplicação: 275.25 Litros
+
+--- Realizando Exclusões (Deletes) ---
+ << Registro Telemetria ID 1004 excluído.
+ << Operador ID 20 excluído.
+ << Pulverizador ID 200 excluído.
+ << Empresa ID 2 excluída.
+
+--- Trabalho Executado com Sucesso! ---
